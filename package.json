@@ -1,7 +1,7 @@
 {
   "name": "himnario-pentecostal",
   "private": true,
-  "version": "3.0.0",
+  "version": "3.1.0",
   "author": "Fernando Silva",
   "type": "module",
   "scripts": {
