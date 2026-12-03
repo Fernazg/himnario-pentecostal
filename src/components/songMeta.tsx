@@ -57,7 +57,7 @@ export function SongRow({
       <SongBadge song={song} />
       <div className="min-w-0 flex-1">
         <div className="flex items-center gap-2">
-          <span className="truncate text-[16px] font-medium tracking-[-0.01em]">{song.title}</span>
+          <span className="truncate font-serif text-[17.5px] leading-snug tracking-[-0.01em]">{song.title}</span>
           {favorites.has(song.id) && <Heart size={12} className="shrink-0 fill-chord text-chord" aria-label="Favorita" />}
         </div>
         {second && (

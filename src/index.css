@@ -10,22 +10,25 @@
  * Jerarquía con tipografía y líneas finas, no con tarjetas ni sombras.
  */
 :root {
-  --bg: #f4f3ef;          /* papel */
-  --surface: #fbfaf8;     /* superficie elevada (hojas, menús) */
-  --surface-2: #eceae4;   /* rellenos: campos, estados presionados */
-  --border: #dedbd3;      /* líneas finas */
-  --text: #0c1d22;        /* tinta */
-  --muted: #5d6a6d;
-  --faint: #8a9396;
+  --bg: #f2f0ea;          /* marfil */
+  --surface: #faf8f3;     /* crema: tarjetas, hojas, menús */
+  --surface-2: #e9e5dc;   /* rellenos: campos, estados presionados */
+  --border: #e2ded4;      /* líneas finas */
+  --text: #18191d;        /* carbón */
+  --muted: #77736b;
+  --faint: #a29e95;
   --accent: #0f4c5c;      /* azul petróleo */
   --accent-strong: #0a3a47;
   --accent-soft: #e1ebeb;
-  --accent-text: #f4f3ef;
-  --deep: #0b2f38;        /* petróleo profundo: bandas y controles */
-  --on-deep: #eef3f1;
-  --on-deep-muted: #9fbabd;
-  --deep-line: rgba(238, 243, 241, 0.12);
-  --chord: #b0502a;       /* terracota, complementario del petróleo */
+  --accent-text: #f4f2ec;
+  --deep: #18191d;        /* carbón: barra lateral y controles */
+  --on-deep: #f4f2ec;
+  --on-deep-muted: #aeaaa1;
+  --deep-line: rgba(244, 242, 236, 0.12);
+  --deep-tile: #2a2b30;
+  --tile: #efebe3;
+  --grid-mark: #dcd8ce;
+  --chord: #b0502a;       /* terracota */
   --gold: #b0502a;
   --cat-himnos: #0f4c5c;
   --cat-alabanzas: #96651c;
@@ -45,6 +48,9 @@
   --accent-soft: #12292e;
   --accent-text: #061114;
   --deep: #0c2830;
+  --deep-tile: rgba(255, 255, 255, 0.07);
+  --tile: #152529;
+  --grid-mark: transparent;
   --on-deep: #e8eeec;
   --on-deep-muted: #8fb0b4;
   --deep-line: rgba(232, 238, 236, 0.1);
@@ -74,8 +80,22 @@
   --color-on-deep: var(--on-deep);
   --color-on-deep-muted: var(--on-deep-muted);
   --color-deep-line: var(--deep-line);
+  --color-deep-tile: var(--deep-tile);
+  --color-tile: var(--tile);
   --color-chord: var(--chord);
   --color-gold: var(--gold);
+}
+
+/* Trama de cruces suaves sobre el fondo, como papel cuadriculado */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--grid-mark);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22'%3E%3Cpath d='M11 8v6M8 11h6' stroke='%23000' stroke-width='1'/%3E%3C/svg%3E") 0 0 / 22px 22px;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22'%3E%3Cpath d='M11 8v6M8 11h6' stroke='%23000' stroke-width='1'/%3E%3C/svg%3E") 0 0 / 22px 22px;
 }
 
 html {
@@ -84,7 +104,7 @@ html {
   text-rendering: optimizeLegibility;
 }
 body {
-  background: var(--bg);
+  background-color: var(--bg);
   color: var(--text);
   font-family: var(--font-sans);
   font-feature-settings: 'ss01', 'cv11';
@@ -124,7 +144,7 @@ body {
 
 .pt-safe { padding-top: env(safe-area-inset-top); }
 .pb-safe { padding-bottom: env(safe-area-inset-bottom); }
-.bottom-nav-space { padding-bottom: calc(4.75rem + env(safe-area-inset-bottom)); }
+.bottom-nav-space { padding-bottom: calc(6.5rem + env(safe-area-inset-bottom)); }
 
 /* Letra con acordes */
 .song-line {

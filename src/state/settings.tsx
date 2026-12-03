@@ -63,7 +63,7 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
     const apply = () => {
       const dark = settings.theme === 'dark' || (settings.theme === 'system' && mq.matches);
       document.documentElement.classList.toggle('dark', dark);
-      document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.setAttribute('content', dark ? '#091315' : '#f4f3ef'));
+      document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.setAttribute('content', dark ? '#091315' : '#f2f0ea'));
     };
     apply();
     mq.addEventListener('change', apply);

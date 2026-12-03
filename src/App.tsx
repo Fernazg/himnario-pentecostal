@@ -4,6 +4,7 @@ import AdminSongs from './pages/AdminSongs';
 import Favorites from './pages/Favorites';
 import Home from './pages/Home';
 import Hymnal from './pages/Hymnal';
+import Collection from './pages/Collection';
 import ListDetail from './pages/ListDetail';
 import Lists from './pages/Lists';
 import Settings from './pages/Settings';
@@ -33,6 +34,7 @@ export default function App() {
               <Route element={<Layout />}>
                 <Route index element={<Home />} />
                 <Route path="himnario" element={<Hymnal />} />
+                <Route path="coleccion/:cat" element={<Collection />} />
                 <Route path="cancion/:id" element={<SongPage />} />
                 <Route path="categorias" element={<Themes />} />
                 <Route path="categorias/:id" element={<ThemeDetail />} />

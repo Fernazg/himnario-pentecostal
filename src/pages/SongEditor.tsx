@@ -50,9 +50,13 @@ export default function SongEditor() {
     if (loaded.current || !ready) return;
     const pasted = (location.state as { pasted?: { title: string; number?: string; key?: string; lyrics: string } } | null)?.pasted;
     if (existing) setForm({ ...EMPTY, ...existing, ...(pasted ? { title: pasted.title, lyrics: pasted.lyrics, number: pasted.number ?? existing.number, key: pasted.key ?? existing.key } : {}) });
+    else if (isNew) {
+      const c = params.get('cat');
+      if (c === 'himnos' || c === 'alabanzas' || c === 'coros') setForm((f) => ({ ...f, category: c }));
+    }
     if (pasted) setTab('preview');
     loaded.current = true;
-  }, [ready, existing, location.state]);
+  }, [ready, existing, location.state, isNew, params]);
 
   const set = <K extends keyof SongInput>(k: K, v: SongInput[K]) => setForm((f) => ({ ...f, [k]: v }));
 
@@ -386,7 +390,7 @@ export default function SongEditor() {
         }}
         onSavedMany={(n, category) => {
           toast(`${n} ${n === 1 ? 'canción guardada' : 'canciones guardadas'}${sync.isAdmin ? ' y publicadas' : ''}`);
-          navigate(`/himnario?cat=${category}`, { replace: true });
+          navigate(`/coleccion/${category}`, { replace: true });
         }}
       />
 

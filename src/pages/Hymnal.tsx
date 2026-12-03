@@ -1,10 +1,11 @@
 import { Plus, SearchX } from 'lucide-react';
 import { useDeferredValue, useMemo } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
+import { CollectionHeader } from '../components/CollectionCard';
 import { SearchBox } from '../components/SearchBox';
 import { SongRow } from '../components/songMeta';
 import { EmptyState, PageHeader, Tabs } from '../components/ui';
-import { CATEGORIES, categoryInfo, type Category } from '../data/types';
+import { CATEGORIES, type Category } from '../data/types';
 import { useIncremental } from '../hooks/useIncremental';
 import { searchSongs } from '../lib/search';
 import { useLibrary } from '../state/library';
@@ -84,9 +85,8 @@ export default function Hymnal() {
         groups.map((g) => (
           <section key={g.id ?? 'all'}>
             {grouped && g.id && (
-              <h2 className="eyebrow flex items-baseline justify-between bg-surface-2/70 px-5 py-2 text-muted md:px-10">
-                {categoryInfo(g.id).label}
-                <span className="num">{countFor(g.id)}</span>
+              <h2 className="px-5 pb-1 pt-4 md:px-10">
+                <CollectionHeader category={g.id} count={countFor(g.id)} />
               </h2>
             )}
             <ul>

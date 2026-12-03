@@ -45,7 +45,7 @@ export function Layout() {
   if (!ready) return <Splash />;
   return (
     <div className="min-h-dvh md:flex">
-      {/* Barra lateral en escritorio: el petróleo como estructura */}
+      {/* Barra lateral en escritorio: carbón */}
       <aside className="sticky top-0 hidden h-dvh w-60 shrink-0 flex-col bg-deep px-3 pb-6 pt-7 text-on-deep md:flex lg:w-64">
         <Logo />
         <p className="eyebrow mt-8 px-3 pb-2 text-on-deep-muted">Navegación</p>
@@ -84,8 +84,8 @@ export function Layout() {
 
       {/* Navegación inferior en móviles */}
       {!songMode && (
-        <nav aria-label="Principal" className="pb-safe fixed inset-x-0 bottom-0 z-40 border-t border-line bg-bg/92 backdrop-blur-xl md:hidden">
-          <div className="mx-auto grid max-w-lg grid-cols-6">
+        <nav aria-label="Principal" className="pb-safe fixed inset-x-0 bottom-0 z-40 px-2.5 md:hidden">
+          <div className="mx-auto mb-3 grid max-w-lg grid-cols-6 gap-0.5 rounded-[24px] border border-line bg-surface/95 p-1.5 shadow-[0_8px_24px_rgba(0,0,0,0.07)] backdrop-blur-xl">
             {NAV.map(({ to, label, icon: Icon, end }) => (
               <NavLink
                 key={to}
@@ -93,16 +93,15 @@ export function Layout() {
                 end={end}
                 className={({ isActive }) =>
                   cx(
-                    'relative flex min-w-0 flex-col items-center gap-1 pb-2 pt-2.5 text-[10.5px] font-medium tracking-[-0.01em] transition-colors',
-                    isActive ? 'text-accent' : 'text-faint',
+                    'flex min-w-0 flex-col items-center gap-1 rounded-[18px] py-2 text-[10px] tracking-[-0.01em] transition-colors',
+                    isActive ? 'bg-surface-2 font-semibold text-ink' : 'font-medium text-muted',
                   )
                 }
               >
                 {({ isActive }) => (
                   <>
-                    <span className={cx('absolute top-0 h-[2px] w-7 rounded-b-full transition-colors', isActive ? 'bg-accent' : 'bg-transparent')} />
                     <Icon size={21} strokeWidth={isActive ? 1.9 : 1.5} />
-                    {label}
+                    {label.toLowerCase()}
                   </>
                 )}
               </NavLink>
